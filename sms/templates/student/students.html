@@ -1,0 +1,27 @@
+{% extends 'student/base.html' %}
+{% load static%}
+{% block title %}Students page{% endblock %}
+{% block contents %}
+
+<form action="">
+    <select name="course" id="">
+        <option value="">ALL</option>
+        {% for course in courses %}
+            <option value="{{course.id}}">{{course.name}}</option>
+        {% endfor %}
+    </select>
+    <input type="submit" value="Filter">
+</form>
+
+
+<a href="{% url 'add_student' %}">Add student</a>
+    {% for student in students %}
+        <h2>
+            Name: 
+            <a href="/students/{{student.id}}">{{student.name}}</a>
+            <a href="/students/{{student.id}}/edit">Edit</a>
+        </h2>
+        <hr>
+    {% endfor %}
+    <img src="{% static  'thor.jpg' %}" alt="">
+{% endblock %}
