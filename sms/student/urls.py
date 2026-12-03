@@ -9,7 +9,7 @@ urlpatterns = [
     path('students/<int:id>/', views.get_student, name='student'),
     path('students/<int:id>/delete', views.delete_student,name='delete_student'),
     path('students/<int:id>/edit', views.edit_student,name='edit_student'),
-    path('students/<str:name>/', views.get_student_using_name),
+    path('students/<str:name>/', views.get_student_using_name, name='student_by_name'),
 
     # contact
     # students

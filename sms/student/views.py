@@ -36,21 +36,21 @@ def get_student_using_name(request, name):
     return render(request, 'student/student.html', {'student': std})
 
 def add_student(request):
-   if request.method == 'POST':
+    if request.method == 'POST':
         form = StudentForm(request.POST)
-    if form.is_valid():
-        form.save()
-    return redirect('students')
-else:
-    form = StudentForm()
-return render(request, 'student/add_student.html', {'form': form})
+        if form.is_valid():
+            form.save()
+            return redirect('students')
+    else:
+        form = StudentForm()
+    return render(request, 'student/add_student.html', {'form': form})
 
 def delete_student(request, id):
     std = Student.objects.get(id=id)
     std.delete()
     return redirect('students')
 
-def edit_student(request,id):
+def edit_student(request, id):
     std = Student.objects.get(id=id)
     if request.method == 'POST':
         std.name = request.POST['name']
@@ -58,4 +58,4 @@ def edit_student(request,id):
         std.course = request.POST['course']
         std.save()
         return redirect('students')
-    return render(request,'student/edit_student.html',{'std':student})
+    return render(request, 'student/edit_student.html', {'std': std})
