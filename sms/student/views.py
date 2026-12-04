@@ -3,6 +3,7 @@ from django.http import HttpResponse, request
 from .forms import StudentForm
 # from sms import student
 from .models import Student, Course
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 student_data = [
@@ -11,19 +12,23 @@ student_data = [
     {'name':'Akhil','age':20,'course':'Flutter'},
 ]
 def home(request):
+    print(request.user.is_authenticated)
     return render(request, 'student/index.html')
 def about(request):
     return render(request, 'student/about.html')
 
 def students(request):
-    student_data = Student.objects.all()
-    courses = Course.objects.all()
-    course_id = request.GET.get('course', None)
-    if course_id:
-        course = Course.objects.get(id=course_id)
-        student_data = Student.objects.filter(course=course)
-    return render(request, 'student/students.html', {'students': student_data, 'courses': courses})
-
+    if request.user.is_authenticated:
+        student_data = Student.objects.all()
+        courses = Course.objects.all()
+        course_id = request.GET.get('course', None)
+        if course_id:
+            course = Course.objects.get(id=course_id)
+            student_data = Student.objects.filter(course=course)
+        return render(request, 'student/students.html', {'students': student_data, 'courses': courses})
+    else:
+        return redirect('home')
+    
 def get_student(request, id):
     std = Student.objects.get(id=id)
     return render(request, 'student/student.html', {'student': std})

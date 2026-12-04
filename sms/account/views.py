@@ -1,7 +1,9 @@
 
 from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
+from .forms import SigninForm
+
 def signup(request):
     if request.method == 'POST':
        
@@ -18,12 +20,20 @@ def signup(request):
 
 def signin(request):
     if request.method == 'POST':
-        username = request.POST.get('username')
-        password = request.POST.get('password')
-        user = authenticate(username=username, password=password)
-        if user :
-            login(request, user)
-            return redirect('student')
-        else:
-            return render(request, 'account/signin.html', {'error': 'Invalid username or password'})
-    return render(request, 'account/signin.html')
+        form = SigninForm(request.POST)
+        if form.is_valid():
+            username = request.POST.get('username')
+            password = request.POST.get('password')
+            user = authenticate(username=username, password=password)
+            if user:
+                login(request, user)
+                return redirect('students')
+            else:
+                return render(request, 'account/signin.html', {'error': 'Invalid username '})
+    else:
+        form = SigninForm()
+    return render(request, 'account/signin.html', {'form': form})
+
+def signout_view(request):
+    logout(request)
+    return redirect('home')

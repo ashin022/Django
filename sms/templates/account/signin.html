@@ -9,17 +9,7 @@
     <form action="" method="post">
         {% csrf_token %}
         <p>{{error}}</p>
-        <p>
-            <label for="">Username: </label>
-            <input type="text" name="username" placeholder="Enter username" id="">
-        </p>
-        <p>
-            <label for="">Email: </label>
-            <input type="email" name="email" placeholder="Enter email" id="">
-        </p>
-        <p>
-            <label for="">Password: </label>
-            <input type="password" name="password" placeholder="Enter password" id="">
+        <p>{{form.as_p}}</p>
     
          <p>
             <input type="submit" value="Signin">
